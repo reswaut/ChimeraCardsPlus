@@ -24,14 +24,14 @@ public class SozuMod extends AbstractAugmentPlus {
 
     @Override
     public void onUse(AbstractCard card, AbstractCreature target, UseCardAction action) {
-        if (ChimeraCardsPlus.gameActionInfoManager.isUsedPotionThisTurn()) {
+        if (ChimeraCardsPlus.gameActionInfoManager.getPotionsUsedThisTurn() > 0) {
             addToBot(new GainEnergyAction(1));
         }
     }
 
     @Override
     public Color getGlow(AbstractCard card) {
-        return ChimeraCardsPlus.gameActionInfoManager.isUsedPotionThisTurn() ? Color.GOLD.cpy() : null;
+        return ChimeraCardsPlus.gameActionInfoManager.getPotionsUsedThisTurn() > 0 ? Color.GOLD.cpy() : null;
     }
 
     @Override

@@ -109,5 +109,15 @@
     "TEXT": [
       "${modID}:奇巧 。 NL "
     ]
+  },
+  "${modID}:ChantAction": {
+    "TEXT": [
+      "选择一张牌加入你的手牌。"
+    ]
+  },
+  "${modID}:ExhaustCurseDrawAction": {
+    "TEXT": [
+      "选择一张诅咒牌消耗。"
+    ]
   }
 }

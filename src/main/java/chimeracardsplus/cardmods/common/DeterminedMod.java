@@ -1,6 +1,7 @@
 package chimeracardsplus.cardmods.common;
 
 import basemod.abstracts.AbstractCardModifier;
+import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.MultiCardPreview;
 import chimeracardsplus.ChimeraCardsPlus;
 import chimeracardsplus.cardmods.AbstractAugmentPlus;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
@@ -18,6 +19,11 @@ public class DeterminedMod extends AbstractAugmentPlus {
     private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
     private static final String[] TEXT = uiStrings.TEXT;
     private static final String[] CARD_TEXT = uiStrings.EXTRA_TEXT;
+
+    @Override
+    public void onInitialApplication(AbstractCard card) {
+        MultiCardPreview.add(card, new Wound());
+    }
 
     @Override
     public boolean validCard(AbstractCard abstractCard) {

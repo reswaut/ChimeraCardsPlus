@@ -120,5 +120,44 @@
       "#y易伤 与 #y虚弱 效果翻倍，持续 #b%d 回合。",
       "#y易伤 与 #y虚弱 效果翻倍，持续 #b%d 回合。"
     ]
+  },
+  "${modID}:ForegoneConclusionPower": {
+    "NAME": "必然结局",
+    "DESCRIPTIONS": [
+      "下回合，将抽牌堆中的 #b%d 张牌放入你的手牌。",
+      "下回合，将抽牌堆中的 #b%d 张牌放入你的手牌。"
+    ]
+  },
+  "${modID}:HangPower": {
+    "NAME": "悬挂",
+    "DESCRIPTIONS": [
+      "所有 #y悬挂 牌对该敌人造成的伤害变为 #b%d 倍。"
+    ]
+  },
+  "${modID}:LightningRodPower": {
+    "NAME": "避雷针",
+    "DESCRIPTIONS": [
+      "在接下来的 #b%d 回合开始时， #y生成 #b1 个 #y闪电 充能球。",
+      "在接下来的 #b%d 回合开始时， #y生成 #b1 个 #y闪电 充能球。"
+    ]
+  },
+  "${modID}:MonologuePower": {
+    "NAME": "独白",
+    "DESCRIPTIONS": [
+      "本回合每打出一张牌，获得 #b%d 点 #y力量 ，持续到本回合结束。"
+    ]
+  },
+  "${modID}:ReflectPower": {
+    "NAME": "反射",
+    "DESCRIPTIONS": [
+      "被格挡的伤害会反射给攻击者，持续 #b%d 回合。",
+      "被格挡的伤害会反射给攻击者，持续 #b%d 回合。"
+    ]
+  },
+  "${modID}:TheGambitPower": {
+    "NAME": "孤注一掷",
+    "DESCRIPTIONS": [
+      "如果你受到未被格挡的攻击伤害，死亡。"
+    ]
   }
 }

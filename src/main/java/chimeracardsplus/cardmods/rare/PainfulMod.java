@@ -1,6 +1,7 @@
 package chimeracardsplus.cardmods.rare;
 
 import basemod.abstracts.AbstractCardModifier;
+import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.MultiCardPreview;
 import chimeracardsplus.ChimeraCardsPlus;
 import chimeracardsplus.cardmods.AbstractAugmentPlus;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInDrawPileAction;
@@ -21,6 +22,7 @@ public class PainfulMod extends AbstractAugmentPlus {
     public void onInitialApplication(AbstractCard card) {
         card.cost -= 1;
         card.costForTurn = card.cost;
+        MultiCardPreview.add(card, new Wound());
     }
 
     @Override

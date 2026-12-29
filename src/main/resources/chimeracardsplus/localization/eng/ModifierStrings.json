@@ -290,13 +290,10 @@
     "TEXT": [
       "Capacious ",
       "",
-      "Reduces damage and #yBlock. NL Gains #b1 Orb slot for every #b5 damage and #yBlock lost. NL Adds #yExhaust."
+      "Gains #b3 Orb slots. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s Orb slot. NL Exhaust.",
-      " NL Gain %s Orb slot.",
-      " NL Gain %s Orb slots. NL Exhaust.",
-      " NL Gain %s Orb slots."
+      " NL Gain 3 Orb slots. NL Exhaust."
     ]
   },
   "${modID}:CastMod": {
@@ -398,8 +395,7 @@
       "Removes a random debuff from you. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Lose a random debuff. NL Exhaust.",
-      " NL Lose a random debuff."
+      " NL Lose a random debuff. NL Exhaust."
     ]
   },
   "${modID}:ClearMod": {
@@ -650,11 +646,10 @@
     "TEXT": [
       "Dexterous ",
       "",
-      "Reduces #yBlock by #b80%. NL Gains #yDexterity equal to #b20% #yBlock. NL Adds #yExhaust."
+      "Gains #b1 #yDexterity. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s Dexterity. NL Exhaust.",
-      " NL Gain %s Dexterity."
+      " NL Gain 1 Dexterity. NL Exhaust."
     ]
   },
   "${modID}:DisarmingMod": {
@@ -733,19 +728,14 @@
       " NL If your HP is full, gain [E]."
     ]
   },
-  "${modID}:DoppelgangerMod": {
+  "${modID}:StellarMod": {
     "TEXT": [
+      "Stellar ",
       "",
-      "'s Doppelganger",
-      "Increases cost to [E] [E] [E] . NL Next turn, draws card and gains [E] equal to the increase. NL Adds #yExhaust."
+      "Next turn, gains [E] and draws #b1 card. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Next turn, draw 1 card and gain [E]. NL Exhaust.",
-      " NL Next turn, draw 2 cards and gain [E] [E]. NL Exhaust.",
-      " NL Next turn, draw 3 cards and gain [E] [E] [E]. NL Exhaust.",
-      " NL Next turn, draw 1 card and gain [E].",
-      " NL Next turn, draw 2 cards and gain [E] [E].",
-      " NL Next turn, draw 3 cards and gain [E] [E] [E]."
+      " NL Next turn, gain [E] and draw 1 card. NL Exhaust."
     ]
   },
   "${modID}:DoublingMod": {
@@ -881,11 +871,10 @@
     "TEXT": [
       "Eternal ",
       "",
-      "Reduces #yBlock by #b67%. NL Gains #yPlating equal to #b33% #yBlock. NL Adds #yExhaust."
+      "Gains #b4 #yPlating. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s ${modID}:Plating. NL Exhaust.",
-      " NL Gain %s ${modID}:Plating."
+      " NL Gain 4 ${modID}:Plating. NL Exhaust."
     ]
   },
   "${modID}:EvolutionaryMod": {
@@ -1066,8 +1055,7 @@
       "Discards any number of cards, then draws that many cards next turn. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Discard any number of cards and draw that many next turn. NL Exhaust.",
-      " NL Discard any number of cards and draw that many next turn."
+      " NL Discard any number of cards and draw that many next turn. NL Exhaust."
     ]
   },
   "${modID}:FlusteredMod": {
@@ -1085,11 +1073,10 @@
     "TEXT": [
       "Focused ",
       "",
-      "Reduces damage and #yBlock. NL Gains #b1 #yFocus for every #b7 damage and #yBlock lost. NL Adds #yExhaust."
+      "Gains #b1 #yFocus. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s Focus. NL Exhaust.",
-      " NL Gain %s Focus."
+      " NL Gain 1 Focus. NL Exhaust."
     ]
   },
   "${modID}:ForcefulMod": {
@@ -1177,9 +1164,7 @@
     ],
     "EXTRA_TEXT": [
       " NL Gain %d *Gold. NL Exhaust.",
-      " NL Gain %d *Gold.",
-      " NL Gain X *Gold. NL Exhaust.",
-      " NL Gain X *Gold."
+      " NL Gain X *Gold. NL Exhaust."
     ]
   },
   "${modID}:GrandMod": {
@@ -1399,11 +1384,10 @@
     "TEXT": [
       "Inflammable ",
       "",
-      "Reduces damage by #b80%. NL Gains #yStrength equal to #b20% damage. NL Adds #yExhaust."
+      "Gains #b1 #yStrength. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s Strength. NL Exhaust.",
-      " NL Gain %s Strength."
+      " NL Gain 1 Strength. NL Exhaust."
     ]
   },
   "${modID}:InjuriousMod": {
@@ -1445,8 +1429,7 @@
       "Applies #b1 #yWeak to ALL enemies. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Apply 1 Weak to ALL enemies. NL Exhaust.",
-      " NL Apply 1 Weak to ALL enemies."
+      " NL Apply 1 Weak to ALL enemies. NL Exhaust."
     ]
   },
   "${modID}:IntrospectiveMod": {
@@ -1606,8 +1589,7 @@
       "Applies #b1 #yVulnerable to ALL enemies. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Apply 1 Vulnerable to ALL enemies. NL Exhaust.",
-      " NL Apply 1 Vulnerable to ALL enemies."
+      " NL Apply 1 Vulnerable to ALL enemies. NL Exhaust."
     ]
   },
   "${modID}:MarkedMod": {
@@ -1757,15 +1739,16 @@
       " NL If the enemy intends to attack, gain X Strength."
     ]
   },
-  "${modID}:OpeningMod": {
+  "${modID}:LethalMod": {
     "TEXT": [
-      "Opening ",
+      "Lethal ",
       "",
-      "Increases damage by #b3 if this is the first Attack played this turn. NL Increases #yBlock by #b3 if this is the first Skill played this turn."
+      "Adds #yEthereal. NL Deals #b50% more damage if this is the first Attack played this turn. NL Gains #b50% more #yBlock if this is the first Skill played this turn."
     ],
     "EXTRA_TEXT": [
-      " NL Deals 3 more damage if you have not played Attacks this turn.",
-      " NL Gains 3 more Block if you have not played Skills this turn."
+      "Ethereal. NL ",
+      " NL Deals 50% more damage if this is the first Attack played this turn.",
+      " NL Gains 50% more Block if this is the first Skill played this turn."
     ]
   },
   "${modID}:OpportunisticMod": {
@@ -1918,11 +1901,10 @@
     "TEXT": [
       "Plated ",
       "",
-      "Reduces #yBlock by #b67%. NL Gains #yPlated #yArmor equal to #b33% #yBlock. NL Adds #yExhaust."
+      "Gains #b4 #yPlated #yArmor. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s *Plated *Armor. NL Exhaust.",
-      " NL Gain %s *Plated *Armor."
+      " NL Gain 4 *Plated *Armor. NL Exhaust."
     ]
   },
   "${modID}:PocketwatchMod": {
@@ -2266,8 +2248,7 @@
       "Applies #b5 #yStrength down for one turn. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Enemy loses 5 Strength this turn. NL Exhaust.",
-      " NL Enemy loses 5 Strength this turn."
+      " NL Enemy loses 5 Strength this turn. NL Exhaust."
     ]
   },
   "${modID}:SharedMod": {
@@ -2329,8 +2310,7 @@
       "Applies #b3 #yStrength down to ALL enemies for one turn. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL ALL enemies loses 3 Strength this turn. NL Exhaust.",
-      " NL ALL enemies loses 3 Strength this turn."
+      " NL ALL enemies loses 3 Strength this turn. NL Exhaust."
     ]
   },
   "${modID}:ShurikenMod": {
@@ -2523,8 +2503,7 @@
       "Draws #b2 cards. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Draw 2 cards. NL Exhaust.",
-      " NL Draw 2 cards."
+      " NL Draw 2 cards. NL Exhaust."
     ]
   },
   "${modID}:StrikeMod": {
@@ -2659,7 +2638,7 @@
     "TEXT": [
       "Third ",
       "",
-      "Reduces damage and #yBlock by #b25%. NL Scries #b3."
+      "Reduces damage and #yBlock by #b20%. NL Scries #b3."
     ],
     "EXTRA_TEXT": [
       " NL Scry 3."
@@ -2680,11 +2659,10 @@
     "TEXT": [
       "Thorny ",
       "",
-      "Reduces #yBlock by #b75%. NL Gains #yThorns equal to #b25% #yBlock. NL Adds #yExhaust."
+      "Gains #b3 #yThorns. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Gain %s Thorns. NL Exhaust.",
-      " NL Gain %s Thorns."
+      " NL Gain 3 Thorns. NL Exhaust."
     ]
   },
   "${modID}:TimeWarpedMod": {
@@ -2729,7 +2707,6 @@
     ],
     "EXTRA_TEXT": [
       " NL Poison triggers immediately. NL Exhaust.",
-      " NL Poison triggers immediately.",
       "Poison"
     ]
   },
@@ -2814,14 +2791,14 @@
       " NL Lose 1 Focus."
     ]
   },
-  "${modID}:UnravelingMod": {
+  "${modID}:FoolishMod": {
     "TEXT": [
-      "Unraveling ",
+      "Foolish ",
       "",
-      "Costs [E] more. NL Plays #b1 random card in hand."
+      "Costs [E] more. NL Plays the least expensive card in your hand."
     ],
     "EXTRA_TEXT": [
-      " NL Play 1 random card in your hand."
+      " NL Play the least expensive card in your hand. If there is a tie, play one at random."
     ]
   },
   "${modID}:UnreliableMod": {
@@ -2901,8 +2878,7 @@
       "Puts #b2 random Attacks from your draw pile into your hand. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Put 2 random Attacks from your draw pile into your hand. NL Exhaust.",
-      " NL Put 2 random Attacks from your draw pile into your hand."
+      " NL Put 2 random Attacks from your draw pile into your hand. NL Exhaust."
     ]
   },
   "${modID}:VolatileMod": {
@@ -2932,8 +2908,7 @@
       "Puts #b2 random Skills from your draw pile into your hand. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Put 2 random Skills from your draw pile into your hand. NL Exhaust.",
-      " NL Put 2 random Skills from your draw pile into your hand."
+      " NL Put 2 random Skills from your draw pile into your hand. NL Exhaust."
     ]
   },
   "${modID}:WavyMod": {
@@ -3024,7 +2999,6 @@
     ],
     "EXTRA_TEXT": [
       " NL Double the enemy's Vulnerable. NL Exhaust.",
-      " NL Double the enemy's Vulnerable.",
       "Vulnerable"
     ]
   },
@@ -3064,11 +3038,10 @@
     "TEXT": [
       "Forgotten ",
       "",
-      "Gains [E] if you have #yExhausted a card this turn. NL Adds #yExhaust."
+      "Gains [E] [E] if you have #yExhausted a card this turn. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL If you have Exhausted a card this turn, gain [E]. NL Exhaust.",
-      " NL If you have Exhausted a card this turn, gain [E]."
+      " NL If you have Exhausted a card this turn, gain [E] [E]. NL Exhaust."
     ]
   },
   "${modID}:JuggleMod": {
@@ -3102,7 +3075,6 @@
     ],
     "EXTRA_TEXT": [
       " NL Gain 1 Strength for each Vulnerable on the enemy. NL Exhaust.",
-      " NL Gain 1 Strength for each Vulnerable on the enemy.",
       "Vulnerable"
     ]
   },
@@ -3155,7 +3127,6 @@
     ],
     "EXTRA_TEXT": [
       " NL Gain additional Block equal to Poison on ALL enemies. NL Exhaust.",
-      " NL Gain additional Block equal to Poison on ALL enemies.",
       "Poison"
     ]
   },
@@ -3304,8 +3275,7 @@
       "Gains #yBlock next turn equal to your current #yBlock. NL Adds #yExhaust."
     ],
     "EXTRA_TEXT": [
-      " NL Next turn, gain Block equal to your current Block. NL Exhaust.",
-      " NL Next turn, gain Block equal to your current Block."
+      " NL Next turn, gain Block equal to your current Block. NL Exhaust."
     ]
   },
   "${modID}:GoldenMod": {
@@ -3340,9 +3310,9 @@
       " NL Add Retain to a card in your hand."
     ]
   },
-  "${modID}:EchoingMod": {
+  "${modID}:RepeatingMod": {
     "TEXT": [
-      "Echoing ",
+      "Repeating ",
       "",
       "Plays a copy when killing an enemy."
     ],
@@ -3540,9 +3510,9 @@
       " NL Whenever you draw a card this turn, apply 1 Poison to ALL enemies."
     ]
   },
-  "${modID}:ShadowMod": {
+  "${modID}:ShadowyMod": {
     "TEXT": [
-      "Shadow ",
+      "Shadowy ",
       "",
       "Costs [E] more. NL Increases #yBlock gain by #b100% this turn."
     ],
@@ -3557,7 +3527,9 @@
       "Enemy's #yVulnerable and #yWeak are twice as effective this turn."
     ],
     "EXTRA_TEXT": [
-      " NL Vulnerable and Weak are twice as effective against the enemy this turn."
+      " NL Vulnerable and Weak are twice as effective against the enemy this turn.",
+      "Vulnerable",
+      "Weak"
     ]
   },
   "${modID}:ObliviousMod": {
@@ -3578,6 +3550,241 @@
     ],
     "EXTRA_TEXT": [
       " NL Lose 2 Strength."
+    ]
+  },
+  "${modID}:ForegoneMod": {
+    "TEXT": [
+      "Foregone ",
+      "",
+      "Reduces damage and #yBlock by #b20%. NL Puts #b1 card from draw pile to hand next turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL Next turn, put 1 card from your draw pile into your Hand."
+    ]
+  },
+  "${modID}:MonologicMod": {
+    "TEXT": [
+      "Monologic ",
+      "",
+      "Reduces damage by #b20%. NL Gains #b1 #yStrength this turn whenever a card is played this turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL Whenever you play a card this turn, gain 1 Strength this turn."
+    ]
+  },
+  "${modID}:ReflectiveMod": {
+    "TEXT": [
+      "Reflective ",
+      "",
+      "Reduces damage by #b25%. NL Reflects #yblocked attack damage to attacker this turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL Blocked attack damage is reflected to your attacker this turn."
+    ]
+  },
+  "${modID}:HangMod": {
+    "TEXT": [
+      "Hang ",
+      "",
+      "Reduces damage by #b50%. NL Increases damage of ALL #yHang cards dealt to the enemy by #b100%."
+    ],
+    "EXTRA_TEXT": [
+      " NL Double the damage ALL Hang cards deal to this enemy."
+    ]
+  },
+  "${modID}:ConductiveMod": {
+    "TEXT": [
+      "Conductive ",
+      "",
+      "Reduces #yBlock by #b50%. NL #yChannels #b1 #yLightning at the start of the next 2 turns."
+    ],
+    "EXTRA_TEXT": [
+      " NL At the start of the next 2 turns, Channel 1 Lightning."
+    ]
+  },
+  "${modID}:UproariousMod": {
+    "TEXT": [
+      "Uproarious ",
+      "",
+      "Costs [E] more. NL Plays a random Attack from your draw pile."
+    ],
+    "EXTRA_TEXT": [
+      " NL Play a random Attack from your draw pile."
+    ]
+  },
+  "${modID}:AdaptiveMod": {
+    "TEXT": [
+      "Adaptive ",
+      "",
+      "Costs [E] more. NL Increases damage and #yBlock by #b33%. NL Adds a cost-#b0 copy into discard pile."
+    ],
+    "EXTRA_TEXT": [
+      " NL Add a cost-0 copy of this card into your discard pile."
+    ]
+  },
+  "${modID}:RiskyMod": {
+    "TEXT": [
+      "Risky ",
+      "",
+      "Increases #yBlock by #b800%. NL If you take unblocked attack damage this combat, die."
+    ],
+    "EXTRA_TEXT": [
+      " NL If you take unblocked attack damage this combat, die."
+    ]
+  },
+  "${modID}:MysteriousMod": {
+    "TEXT": [
+      "Mysterious ",
+      "",
+      "Costs [E] more. NL Plays #b1 random card."
+    ],
+    "EXTRA_TEXT": [
+      " NL Play 1 random card."
+    ]
+  },
+  "${modID}:ReptileMod": {
+    "TEXT": [
+      "Reptile ",
+      "",
+      "Increases damage by #b3 for each potion used this turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL Deals 3 additional damage for each potion used this turn."
+    ]
+  },
+  "${modID}:LargeMod": {
+    "TEXT": [
+      "Large ",
+      "",
+      "Increases card values by #b100%. NL Adds an additional #yStrike and #yDefend to deck upon pickup."
+    ],
+    "EXTRA_TEXT": [
+      " NL Upon pickup, add an additional *Strike and *Defend to your deck."
+    ]
+  },
+  "${modID}:DanceMod": {
+    "TEXT": [
+      "",
+      " and Dance",
+      "Adds #b3 #yShivs to your hand. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Add 3 Shivs to your hand. NL Exhaust."
+    ]
+  },
+  "${modID}:StratagemicalMod": {
+    "TEXT": [
+      "Stratagemical ",
+      "",
+      "Puts #b1 card from draw pile into hand if your draw pile has been shuffled this turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL If your shuffled your draw pile this turn, put 1 card from your draw pile into your hand."
+    ]
+  },
+  "${modID}:ChantMod": {
+    "TEXT": [
+      "",
+      " and Chant",
+      "Reduces damage and #yBlock by #b40%. NL Looks at the top #b3 cards of your draw pile. Puts #b1 to your hand and discards the rest."
+    ],
+    "EXTRA_TEXT": [
+      " NL Look at the top 3 cards of your draw pile. Choose 1 to add to your hand and discard the rest."
+    ]
+  },
+  "${modID}:MagicalMod": {
+    "TEXT": [
+      "Magical ",
+      "",
+      "Gains #b1 Orb slot. NL #yChannels #b1 random Orb. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Gain 1 Orb slot. NL Channel 1 random Orb. NL Exhaust."
+    ]
+  },
+  "${modID}:LovingMod": {
+    "TEXT": [
+      "Loving ",
+      "",
+      "Costs [E] more. NL Fills your hand with random cards from other characters. #yUpgrades those cards when #yUpgraded. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Fill your hand with random cards from other characters. NL Exhaust.",
+      " NL Fill your hand with random Upgraded cards from other characters. NL Exhaust."
+    ]
+  },
+  "${modID}:HermiticMod": {
+    "TEXT": [
+      "Hermitic ",
+      "",
+      "Exhausts #b1 #rCurse in your hand to draw #b3 cards."
+    ],
+    "EXTRA_TEXT": [
+      " NL Exhaust 1 *Curse in your hand to draw 3 cards."
+    ]
+  },
+  "${modID}:RefreshingMod": {
+    "TEXT": [
+      "Refreshing ",
+      "",
+      "Shuffles ALL your cards into your draw pile and draws #b4 cards. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Shuffle ALL your cards into your draw pile. Draw 4 cards. NL Exhaust.",
+      " NL Shuffle ALL your cards into your draw pile. Draw 4 cards."
+    ]
+  },
+  "${modID}:FortunateMod": {
+    "TEXT": [
+      "Fortunate ",
+      "",
+      "Discards your hand and draws #b4 cards. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Discard your hand. Draw 4 cards. NL Exhaust.",
+      " NL Discard your hand. Draw 4 cards."
+    ]
+  },
+  "${modID}:DeadlyMod": {
+    "TEXT": [
+      "Deadly ",
+      "",
+      "Applies #b33 #yDoom. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Apply 33 ${modID}:Doom. NL Exhaust."
+    ]
+  },
+  "${modID}:ToweringMod": {
+    "TEXT": [
+      "Towering ",
+      "",
+      "Costs [E] more. NL Increases damage by the current floor. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Deals 1 additional damage for each floor traveled. NL Exhaust.",
+      " NL Deals 1 additional damage for each floor traveled."
+    ]
+  },
+  "${modID}:MoonishMod": {
+    "TEXT": [
+      "Moonish ",
+      "",
+      "Costs [E] more. NL Fills your hand with #yShivs. #yUpgrades those cards when #yUpgraded. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Fill your hand with *Shivs. NL Exhaust.",
+      " NL Fill your hand with *Shivs+. NL Exhaust."
+    ]
+  },
+  "${modID}:WorldMod": {
+    "TEXT": [
+      "World ",
+      "",
+      "Puts #b2 random cards from your discard pile into your hand. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Put 2 random cards from your discard pile into your hand. NL Exhaust."
     ]
   }
 }

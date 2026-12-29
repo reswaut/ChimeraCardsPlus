@@ -109,5 +109,15 @@
     "TEXT": [
       "${modID}:Sly. NL "
     ]
+  },
+  "${modID}:ChantAction": {
+    "TEXT": [
+      "Choose a card to add to your hand."
+    ]
+  },
+  "${modID}:ExhaustCurseDrawAction": {
+    "TEXT": [
+      "Choose a Curse to Exhaust."
+    ]
   }
 }

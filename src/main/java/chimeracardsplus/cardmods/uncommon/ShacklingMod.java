@@ -17,17 +17,15 @@ public class ShacklingMod extends AbstractAugmentPlus {
     private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
     private static final String[] TEXT = uiStrings.TEXT;
     private static final String[] CARD_TEXT = uiStrings.EXTRA_TEXT;
-    private boolean addedExhaust = true;
 
     @Override
     public void onInitialApplication(AbstractCard card) {
-        addedExhaust = !card.exhaust;
         card.exhaust = true;
     }
 
     @Override
     public boolean validCard(AbstractCard abstractCard) {
-        return cardCheck(abstractCard, c -> c.cost >= -1 && (c.type == CardType.ATTACK || c.type == CardType.SKILL) && doesntUpgradeExhaust() && usesEnemyTargeting());
+        return cardCheck(abstractCard, c -> c.cost >= -1 && (c.type == CardType.ATTACK || c.type == CardType.SKILL) && notExhaust(c) && usesEnemyTargeting());
     }
 
     @Override
@@ -66,7 +64,7 @@ public class ShacklingMod extends AbstractAugmentPlus {
         if (DarkShackles.ID.equals(card.cardID)) {
             return rawDescription;
         }
-        return insertAfterText(rawDescription, addedExhaust ? CARD_TEXT[0] : CARD_TEXT[1]);
+        return insertAfterText(rawDescription, CARD_TEXT[0]);
     }
 
     @Override

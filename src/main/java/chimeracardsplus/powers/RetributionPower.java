@@ -29,7 +29,7 @@ public class RetributionPower extends AbstractPower {
 
     @Override
     public int onAttacked(DamageInfo info, int damageAmount) {
-        if (info.owner != null && info.type != DamageType.THORNS && info.type != DamageType.HP_LOSS && !info.owner.equals(owner)) {
+        if (info.owner != null && info.type == DamageType.NORMAL && !info.owner.equals(owner)) {
             flash();
             addToBot(new ApplyPowerAction(owner, owner, new VigorPower(owner, amount)));
         }

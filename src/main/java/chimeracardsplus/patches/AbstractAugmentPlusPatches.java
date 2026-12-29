@@ -11,9 +11,10 @@ import com.evacipated.cardcrawl.modthespire.lib.*;
 import com.evacipated.cardcrawl.modthespire.lib.Matcher.MethodCallMatcher;
 import com.evacipated.cardcrawl.modthespire.patcher.PatchingException;
 import com.megacrit.cardcrawl.cards.AbstractCard;
+import com.megacrit.cardcrawl.cards.CardGroup;
+import com.megacrit.cardcrawl.cards.SoulGroup;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.events.shrines.NoteForYourself;
-import com.megacrit.cardcrawl.relics.AbstractRelic;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import com.megacrit.cardcrawl.vfx.FastCardObtainEffect;
 import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndObtainEffect;
@@ -67,57 +68,61 @@ public class AbstractAugmentPlusPatches {
         }
     }
 
-
-    public static class CardModifierOnObtainPatch {
-        @SpirePatch(
-                clz = NoteForYourself.class,
-                method = "buttonEffect"
+    @SpirePatch(
+            clz = NoteForYourself.class,
+            method = "buttonEffect"
+    )
+    public static class NoteForYourselfPatch {
+        @SpireInsertPatch(
+                locator = Locator.class
         )
-        public static class NoteForYourselfPatch {
-            @SpireInsertPatch(
-                    locator = Locator.class
-            )
-            public static void Insert(NoteForYourself __instance) {
-                AbstractCard obtainCard = ReflectionHacks.getPrivate(__instance, NoteForYourself.class, "obtainCard");
-                onObtainCard(obtainCard);
-            }
-        }
-
-        @SpirePatch(
-                clz = ShowCardAndObtainEffect.class,
-                method = "update"
-        )
-        public static class ShowCardAndObtainEffectPatch {
-            @SpireInsertPatch(
-                    locator = Locator.class
-            )
-            public static void Insert(ShowCardAndObtainEffect __instance) {
-                AbstractCard card = ReflectionHacks.getPrivate(__instance, ShowCardAndObtainEffect.class, "card");
-                onObtainCard(card);
-            }
-        }
-
-        @SpirePatch(
-                clz = FastCardObtainEffect.class,
-                method = "update"
-        )
-        public static class FastCardObtainEffectPatch {
-            @SpireInsertPatch(
-                    locator = Locator.class
-            )
-            public static void Insert(FastCardObtainEffect __instance) {
-                AbstractCard card = ReflectionHacks.getPrivate(__instance, FastCardObtainEffect.class, "card");
-                onObtainCard(card);
-            }
+        public static void Insert(NoteForYourself __instance) {
+            AbstractCard obtainCard = ReflectionHacks.getPrivate(__instance, NoteForYourself.class, "obtainCard");
+            onObtainCard(obtainCard);
         }
 
         private static class Locator extends SpireInsertLocator {
             @Override
             public int[] Locate(CtBehavior ctBehavior) throws CannotCompileException, PatchingException {
-                Matcher finalMatcher = new MethodCallMatcher(AbstractRelic.class, "onObtainCard");
-                int[] tmp = LineFinder.findInOrder(ctBehavior, finalMatcher);
-                return new int[]{tmp[0] + 1};
+                Matcher finalMatcher = new MethodCallMatcher(CardGroup.class, "addToTop");
+                return LineFinder.findInOrder(ctBehavior, finalMatcher);
             }
+        }
+    }
+
+    @SpirePatch(
+            clz = ShowCardAndObtainEffect.class,
+            method = "update"
+    )
+    public static class ShowCardAndObtainEffectPatch {
+        @SpireInsertPatch(
+                locator = CardObtainEffectLocator.class
+        )
+        public static void Insert(ShowCardAndObtainEffect __instance) {
+            AbstractCard card = ReflectionHacks.getPrivate(__instance, ShowCardAndObtainEffect.class, "card");
+            onObtainCard(card);
+        }
+    }
+
+    @SpirePatch(
+            clz = FastCardObtainEffect.class,
+            method = "update"
+    )
+    public static class FastCardObtainEffectPatch {
+        @SpireInsertPatch(
+                locator = CardObtainEffectLocator.class
+        )
+        public static void Insert(FastCardObtainEffect __instance) {
+            AbstractCard card = ReflectionHacks.getPrivate(__instance, FastCardObtainEffect.class, "card");
+            onObtainCard(card);
+        }
+    }
+
+    private static class CardObtainEffectLocator extends SpireInsertLocator {
+        @Override
+        public int[] Locate(CtBehavior ctBehavior) throws CannotCompileException, PatchingException {
+            Matcher finalMatcher = new MethodCallMatcher(SoulGroup.class, "obtain");
+            return LineFinder.findInOrder(ctBehavior, finalMatcher);
         }
     }
 

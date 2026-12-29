@@ -29,7 +29,7 @@ public class DeceptionPower extends AbstractPower {
 
     @Override
     public void wasHPLost(DamageInfo info, int damageAmount) {
-        if (info.owner != null && info.type != DamageType.THORNS && info.type != DamageType.HP_LOSS && !info.owner.equals(owner) && damageAmount > 0) {
+        if (info.owner != null && info.type == DamageType.NORMAL && !info.owner.equals(owner) && damageAmount > 0) {
             flash();
             addToBot(new ApplyPowerAction(info.owner, owner, new WeakPower(info.owner, amount, true)));
         }

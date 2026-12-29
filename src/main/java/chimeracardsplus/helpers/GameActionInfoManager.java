@@ -37,9 +37,10 @@ public class GameActionInfoManager implements
         PostPotionUseSubscriber,
         PostPowerApplySubscriber {
     private boolean playerDamagedThisTurn = false;
-    private boolean usedPotionThisTurn = false;
+    private int potionsUsedThisTurn = 0;
     private boolean appliedDoomThisTurn = false;
     private boolean exhaustedCardThisTurn = false;
+    private boolean shuffledThisTurn = false;
     private int drawPileShufflesThisCombat = 0;
     private int timesHPLostThisCombat = 0;
     private final Collection<AbstractGameAction> queuedPlayerTurnStartActions = new ArrayList<>(Constants.DEFAULT_LIST_SIZE);
@@ -66,9 +67,10 @@ public class GameActionInfoManager implements
     @Override
     public void receiveOnBattleStart(AbstractRoom abstractRoom) {
         playerDamagedThisTurn = false;
-        usedPotionThisTurn = false;
+        potionsUsedThisTurn = 0;
         appliedDoomThisTurn = false;
         exhaustedCardThisTurn = false;
+        shuffledThisTurn = false;
         drawPileShufflesThisCombat = 0;
         timesHPLostThisCombat = 0;
         AbstractDungeon.player.addPower(new ChimeraCardsPlusHelperPower(AbstractDungeon.player));
@@ -78,9 +80,10 @@ public class GameActionInfoManager implements
     @Override
     public void receiveOnPlayerTurnStart() {
         playerDamagedThisTurn = false;
-        usedPotionThisTurn = false;
+        potionsUsedThisTurn = 0;
         appliedDoomThisTurn = false;
         exhaustedCardThisTurn = false;
+        shuffledThisTurn = false;
         for (AbstractGameAction action : queuedPlayerTurnStartActions) {
             AbstractDungeon.actionManager.addToBottom(action);
         }
@@ -89,7 +92,7 @@ public class GameActionInfoManager implements
 
     @Override
     public void receivePostPotionUse(AbstractPotion abstractPotion) {
-        usedPotionThisTurn = true;
+        potionsUsedThisTurn += 1;
         for (CardGroup group : Arrays.asList(AbstractDungeon.player.masterDeck, AbstractDungeon.player.drawPile, AbstractDungeon.player.hand, AbstractDungeon.player.discardPile, AbstractDungeon.player.exhaustPile)) {
             for (AbstractCard card : group.group) {
                 for (AbstractCardModifier mod : CardModifierManager.modifiers(card)) {
@@ -120,6 +123,7 @@ public class GameActionInfoManager implements
     }
 
     public void onShuffle() {
+        shuffledThisTurn = true;
         drawPileShufflesThisCombat += 1;
         for (CardGroup group : Arrays.asList(AbstractDungeon.player.masterDeck, AbstractDungeon.player.drawPile, AbstractDungeon.player.hand, AbstractDungeon.player.discardPile, AbstractDungeon.player.exhaustPile)) {
             for (AbstractCard card : group.group) {
@@ -136,8 +140,8 @@ public class GameActionInfoManager implements
         return playerDamagedThisTurn;
     }
 
-    public boolean isUsedPotionThisTurn() {
-        return usedPotionThisTurn;
+    public int getPotionsUsedThisTurn() {
+        return potionsUsedThisTurn;
     }
 
     public boolean isAppliedDoomThisTurn() {
@@ -146,6 +150,10 @@ public class GameActionInfoManager implements
 
     public boolean isExhaustedCardThisTurn() {
         return exhaustedCardThisTurn;
+    }
+
+    public boolean isShuffledThisTurn() {
+        return shuffledThisTurn;
     }
 
     public int getDrawPileShufflesThisCombat() {

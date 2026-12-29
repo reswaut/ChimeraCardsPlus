@@ -120,5 +120,44 @@
       "#yVulnerable and #yWeak are twice as effective for #b%d turn.",
       "#yVulnerable and #yWeak are twice as effective for #b%d turns."
     ]
+  },
+  "${modID}:HangPower": {
+    "NAME": "Hang",
+    "DESCRIPTIONS": [
+      "All #yHangs deal #b%d times more damage to this enemy."
+    ]
+  },
+  "${modID}:ForegoneConclusionPower": {
+    "NAME": "Foregone Conclusion",
+    "DESCRIPTIONS": [
+      "Next turn, put #b%d card from your draw pile into your Hand.",
+      "Next turn, put #b%d cards from your draw pile into your Hand."
+    ]
+  },
+  "${modID}:MonologuePower": {
+    "NAME": "Monologue",
+    "DESCRIPTIONS": [
+      "Whenever you play a card this turn, gain #b%d #yStrength this turn."
+    ]
+  },
+  "${modID}:ReflectPower": {
+    "NAME": "Reflect",
+    "DESCRIPTIONS": [
+      "#yBlocked damage is reflected to your attacker for #b%d turn.",
+      "#yBlocked damage is reflected to your attacker for #b%d turns."
+    ]
+  },
+  "${modID}:LightningRodPower": {
+    "NAME": "Lightning Rod",
+    "DESCRIPTIONS": [
+      "At the start of the next #b%d turn, #yChannel #b1 #yLightning.",
+      "At the start of the next #b%d turns, #yChannel #b1 #yLightning."
+    ]
+  },
+  "${modID}:TheGambitPower": {
+    "NAME": "The Gambit",
+    "DESCRIPTIONS": [
+      "If you take unblocked attack damage, die."
+    ]
   }
 }

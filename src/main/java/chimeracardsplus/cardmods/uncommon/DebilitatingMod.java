@@ -20,7 +20,7 @@ public class DebilitatingMod extends AbstractAugmentPlus {
 
     @Override
     public boolean validCard(AbstractCard abstractCard) {
-        return cardCheck(abstractCard, c -> c.cost >= -1 && usesEnemyTargeting());
+        return cardCheck(abstractCard, c -> c.cost >= -1 && usesEnemyTargeting()) && characterCheck(p -> hasCardWithKeywordInDeck(p, CARD_TEXT[1]) || hasCardWithKeywordInDeck(p, CARD_TEXT[2]));
     }
 
     @Override
