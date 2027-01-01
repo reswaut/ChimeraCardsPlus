@@ -6,7 +6,6 @@ import CardAugments.patches.RolledModFieldPatches.RolledModField;
 import basemod.BaseMod;
 import basemod.helpers.CardModifierManager;
 import chimeracardsplus.cardmods.AbstractAugmentPlus;
-import chimeracardsplus.cardmods.AbstractAugmentPlus.AugmentBonusLevel;
 import chimeracardsplus.helpers.Constants;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -56,7 +55,7 @@ public class DiscoverModAction extends AbstractGameAction {
     }
 
     private ArrayList<AbstractCard> generateCardChoices() {
-        List<AbstractAugment> filter = AbstractAugmentPlus.filterModsByBonusLevel(CardAugmentsMod.getAllValidMods(baseCard), AugmentBonusLevel.NORMAL);
+        List<AbstractAugment> filter = AbstractAugmentPlus.filterNormalModifier(CardAugmentsMod.getAllValidMods(baseCard));
         ArrayList<AbstractCard> ret = new ArrayList<>(Constants.DEFAULT_LIST_SIZE);
         if (filter.isEmpty()) {
             ret.add(baseCard);

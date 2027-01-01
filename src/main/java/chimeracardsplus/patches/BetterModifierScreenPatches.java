@@ -127,6 +127,28 @@ public class BetterModifierScreenPatches {
     }
 
     @SpirePatch(
+            clz = ModifierScreen.class,
+            method = "getAugmentStrings"
+    )
+    public static class CheckDuplicateNamePatch {
+        @SpirePostfixPatch
+        public static ArrayList<String> Postfix(ArrayList<String> __result, ModifierScreen __instance) {
+            boolean good = true;
+            int modifierSize = __result.size();
+            for (int i = 1; i < modifierSize; ++i) {
+                if (__result.get(i - 1).equals(__result.get(i))) {
+                    ChimeraCardsPlus.logger.warn("Duplicate modifier name: {}", __result.get(i));
+                    good = false;
+                }
+            }
+            if (good) {
+                ChimeraCardsPlus.logger.info("No duplicate modifier name.");
+            }
+            return __result;
+        }
+    }
+
+    @SpirePatch(
             clz = AugmentRarity.class,
             method = "toString"
     )

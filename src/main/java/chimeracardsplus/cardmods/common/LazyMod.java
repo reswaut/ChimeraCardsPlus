@@ -7,23 +7,46 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.AbstractCard.CardType;
 import com.megacrit.cardcrawl.cards.DamageInfo.DamageType;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.UIStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
-public class ReptileMod extends AbstractAugmentPlus {
-    public static final String ID = ChimeraCardsPlus.makeID(ReptileMod.class.getSimpleName());
+public class LazyMod extends AbstractAugmentPlus {
+    public static final String ID = ChimeraCardsPlus.makeID(LazyMod.class.getSimpleName());
     private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
     private static final String[] TEXT = uiStrings.TEXT;
     private static final String[] CARD_TEXT = uiStrings.EXTRA_TEXT;
 
+    private static int deckCount() {
+        return AbstractDungeon.player != null ? AbstractDungeon.player.masterDeck.size() : 0;
+    }
+
+    @Override
+    public void onInitialApplication(AbstractCard card) {
+        card.exhaust = true;
+    }
+
     @Override
     public boolean validCard(AbstractCard abstractCard) {
-        return abstractCard.baseDamage >= 1 && abstractCard.type == CardType.ATTACK;
+        return cardCheck(abstractCard, c -> c.cost >= -1
+                && (c.type == CardType.ATTACK && c.baseDamage >= 1 || c.type == CardType.SKILL && c.baseBlock >= 1)
+                && notExhaust(c));
     }
 
     @Override
     public float modifyDamage(float damage, DamageType type, AbstractCard card, AbstractMonster target) {
-        return damage + 3.0F * ChimeraCardsPlus.gameActionInfoManager.getPotionsUsedThisTurn();
+        if (card.type != CardType.ATTACK) {
+            return damage;
+        }
+        return damage > 0.0F ? damage + deckCount() : damage;
+    }
+
+    @Override
+    public float modifyBlock(float block, AbstractCard card) {
+        if (card.type != CardType.SKILL) {
+            return block;
+        }
+        return block > 0.0F ? block + deckCount() : block;
     }
 
     @Override
@@ -43,7 +66,13 @@ public class ReptileMod extends AbstractAugmentPlus {
 
     @Override
     public String modifyDescription(String rawDescription, AbstractCard card) {
-        return insertAfterText(rawDescription, CARD_TEXT[0]);
+        if (card.type == CardType.ATTACK) {
+            return insertAfterText(rawDescription, CARD_TEXT[0]);
+        }
+        if (card.type == CardType.SKILL) {
+            return insertAfterText(rawDescription, CARD_TEXT[1]);
+        }
+        return rawDescription;
     }
 
     @Override
@@ -53,7 +82,7 @@ public class ReptileMod extends AbstractAugmentPlus {
 
     @Override
     public AbstractCardModifier makeCopy() {
-        return new ReptileMod();
+        return new LazyMod();
     }
 
     @Override
@@ -63,6 +92,6 @@ public class ReptileMod extends AbstractAugmentPlus {
 
     @Override
     public AugmentBonusLevel getModBonusLevel() {
-        return AugmentBonusLevel.NORMAL;
+        return AugmentBonusLevel.HEALING;
     }
 }

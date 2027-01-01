@@ -3,52 +3,40 @@ package chimeracardsplus.cardmods.uncommon;
 import basemod.abstracts.AbstractCardModifier;
 import chimeracardsplus.ChimeraCardsPlus;
 import chimeracardsplus.cardmods.AbstractAugmentPlus;
-import com.megacrit.cardcrawl.actions.common.DiscardAction;
+import chimeracardsplus.powers.DoomPower;
+import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
+import com.megacrit.cardcrawl.actions.utility.UseCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo.DamageType;
-import com.megacrit.cardcrawl.cards.curses.AscendersBane;
+import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.UIStrings;
-import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.powers.AbstractPower;
 
-public class UnreliableMod extends AbstractAugmentPlus {
-    public static final String ID = ChimeraCardsPlus.makeID(UnreliableMod.class.getSimpleName());
+public class HopelessMod extends AbstractAugmentPlus {
+    public static final String ID = ChimeraCardsPlus.makeID(HopelessMod.class.getSimpleName());
     private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
     private static final String[] TEXT = uiStrings.TEXT;
     private static final String[] CARD_TEXT = uiStrings.EXTRA_TEXT;
-    private boolean modMagic = false;
-
-    @Override
-    public void onInitialApplication(AbstractCard card) {
-        if (cardCheck(card, c -> c.baseMagicNumber >= 1 && doesntDowngradeMagic())) {
-            modMagic = true;
-        }
-    }
 
     @Override
     public boolean validCard(AbstractCard abstractCard) {
-        return cardCheck(abstractCard, c -> !AscendersBane.ID.equals(c.cardID) && (c.cost == -2 || c.baseDamage > 0 || c.baseBlock > 0 || doesntDowngradeMagic() && c.baseMagicNumber >= 2));
+        return cardCheck(abstractCard, c -> c.cost >= -1 && usesEnemyTargeting());
     }
 
     @Override
-    public float modifyBaseDamage(float damage, DamageType type, AbstractCard card, AbstractMonster target) {
-        return damage > 0.0F ? damage * 1.5F : damage;
-    }
-
-    @Override
-    public float modifyBaseBlock(float block, AbstractCard card) {
-        return block > 0.0F ? block * 1.5F : block;
-    }
-
-    @Override
-    public float modifyBaseMagic(float magic, AbstractCard card) {
-        return modMagic ? magic * 1.5F : magic;
-    }
-
-    @Override
-    public void onDrawn(AbstractCard card) {
-        addToBot(new DiscardAction(AbstractDungeon.player, AbstractDungeon.player, 1, true));
+    public void onUse(AbstractCard card, AbstractCreature target, UseCardAction action) {
+        if (target == null) {
+            return;
+        }
+        AbstractPower doom = target.getPower(DoomPower.POWER_ID);
+        if (doom == null) {
+            return;
+        }
+        int amount = doom.amount / 10 * 5;
+        if (amount > 0) {
+            addToBot(new ApplyPowerAction(target, AbstractDungeon.player, new DoomPower(target, amount), amount));
+        }
     }
 
     @Override
@@ -78,7 +66,7 @@ public class UnreliableMod extends AbstractAugmentPlus {
 
     @Override
     public AbstractCardModifier makeCopy() {
-        return new UnreliableMod();
+        return new HopelessMod();
     }
 
     @Override

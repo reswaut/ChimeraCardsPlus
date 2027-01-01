@@ -2798,7 +2798,7 @@
       "Costs [E] more. NL Plays the least expensive card in your hand."
     ],
     "EXTRA_TEXT": [
-      " NL Play the least expensive card in your hand. If there is a tie, play one at random."
+      " NL Play the least expensive card in your hand."
     ]
   },
   "${modID}:UnreliableMod": {
@@ -3616,10 +3616,10 @@
     "TEXT": [
       "Adaptive ",
       "",
-      "Costs [E] more. NL Increases damage and #yBlock by #b33%. NL Adds a cost-#b0 copy into discard pile."
+      "Costs [E] more. NL Increases damage and #yBlock by #b33%. NL Adds a cost #b0 copy into discard pile."
     ],
     "EXTRA_TEXT": [
-      " NL Add a cost-0 copy of this card into your discard pile."
+      " NL Add a cost 0 copy of this card into your discard pile."
     ]
   },
   "${modID}:RiskyMod": {
@@ -3656,7 +3656,7 @@
     "TEXT": [
       "Large ",
       "",
-      "Increases card values by #b100%. NL Adds an additional #yStrike and #yDefend to deck upon pickup."
+      "Increases card values by #b100%. NL Adds a #yStrike and a #yDefend to deck upon pickup."
     ],
     "EXTRA_TEXT": [
       " NL Upon pickup, add an additional *Strike and *Defend to your deck."
@@ -3785,6 +3785,109 @@
     ],
     "EXTRA_TEXT": [
       " NL Put 2 random cards from your discard pile into your hand. NL Exhaust."
+    ]
+  },
+  "${modID}:AnointedMod": {
+    "TEXT": [
+      "Anointed ",
+      "",
+      "Puts #b2 random Rare cards from your draw pile into your hand. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Put 2 random Rare cards from your draw pile into your hand. NL Exhaust."
+    ]
+  },
+  "${modID}:NovelMod": {
+    "TEXT": [
+      "Novel ",
+      "",
+      "Increases damage and #yBlock by Powers played this combat. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Deals 1 additional damage for each Power card played this combat. NL Exhaust.",
+      " NL Gains 1 additional Block for each Power card played this combat. NL Exhaust."
+    ]
+  },
+  "${modID}:GalvanicMod": {
+    "TEXT": [
+      "Galvanic ",
+      "",
+      "Costs [E] less. NL Takes #b8 damage."
+    ],
+    "EXTRA_TEXT": [
+      " NL Take 8 damage."
+    ]
+  },
+  "${modID}:GiantMod": {
+    "TEXT": [
+      "Giant ",
+      "",
+      "Costs [E] more. NL Applies #b1 #ySlow. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Apply 1 Slow. NL Exhaust."
+    ]
+  },
+  "${modID}:HopelessMod": {
+    "TEXT": [
+      "Hopeless ",
+      "",
+      "Applies #b5 #yDoom for every #b10 #yDoom on the enemy."
+    ],
+    "EXTRA_TEXT": [
+      " NL Apply 5 ${modID}:Doom for every 10 ${modID}:Doom on the enemy."
+    ]
+  },
+  "${modID}:StackedMod": {
+    "TEXT": [
+      "Stacked ",
+      "",
+      "Costs [E] more. NL Increases damage and #yBlock by cards in discard pile."
+    ],
+    "EXTRA_TEXT": [
+      " NL Deals 1 additional damage for each card in your discard pile.",
+      " NL Gains 1 additional Block for each card in your discard pile."
+    ]
+  },
+  "${modID}:TyrannicMod": {
+    "TEXT": [
+      "Tyrannic ",
+      "",
+      "Draws #b1 card. NL #yExhausts #b1 card."
+    ],
+    "EXTRA_TEXT": [
+      " NL Draw 1 card. NL Exhaust 1 card."
+    ]
+  },
+  "${modID}:LazyMod": {
+    "TEXT": [
+      "Lazy ",
+      "",
+      "Increases damage and #yBlock by cards in deck. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Deals 1 additional damage for each card in your deck. NL Exhaust.",
+      " NL Gains 1 additional Block for each card in your deck. NL Exhaust."
+    ]
+  },
+  "${modID}:VitalMod": {
+    "TEXT": [
+      "Vital ",
+      "",
+      "Costs [E] less. NL Gives ALL enemies #b3 #yStrength this turn."
+    ],
+    "EXTRA_TEXT": [
+      " NL ALL enemies gain 3 Strength this turn."
+    ]
+  },
+  "${modID}:PowerfulMod": {
+    "TEXT": [
+      "Powerful ",
+      "",
+      "Puts #b2 random cost #b0 cards from your draw pile into your hand. NL Adds #yExhaust."
+    ],
+    "EXTRA_TEXT": [
+      " NL Put 2 random cost 0 cards from your draw pile into your hand. NL Exhaust."
     ]
   }
 }

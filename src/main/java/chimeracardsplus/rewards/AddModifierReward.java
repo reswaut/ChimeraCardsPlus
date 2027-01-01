@@ -6,7 +6,6 @@ import CardAugments.cardmods.AbstractAugment.AugmentRarity;
 import basemod.helpers.CardModifierManager;
 import chimeracardsplus.ChimeraCardsPlus;
 import chimeracardsplus.cardmods.AbstractAugmentPlus;
-import chimeracardsplus.cardmods.AbstractAugmentPlus.AugmentBonusLevel;
 import chimeracardsplus.helpers.Constants;
 import chimeracardsplus.rewards.ModificationRewardsManager.RewardTypeEnum;
 import com.google.gson.JsonElement;
@@ -85,7 +84,7 @@ public class AddModifierReward extends AbstractModificationReward {
                 default:
                     return null;
             }
-            validMods = AbstractAugmentPlus.filterModsByBonusLevel(validMods, AugmentBonusLevel.NORMAL);
+            validMods = AbstractAugmentPlus.filterNormalModifier(validMods);
             if (validMods.isEmpty()) {
                 return null;
             }
@@ -109,7 +108,7 @@ public class AddModifierReward extends AbstractModificationReward {
                 default:
                     return null;
             }
-            validMods = AbstractAugmentPlus.filterModsByBonusLevel(validMods, AugmentBonusLevel.NORMAL);
+            validMods = AbstractAugmentPlus.filterNormalModifier(validMods);
             if (validMods.isEmpty()) {
                 return null;
             }

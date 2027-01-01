@@ -25,7 +25,7 @@ public class SunlitMod extends AbstractAugmentPlus {
 
     @Override
     public void onUse(AbstractCard card, AbstractCreature target, UseCardAction action) {
-        if (ChimeraCardsPlus.gameActionInfoManager.getDrawPileShufflesThisCombat() == 3) {
+        if (ChimeraCardsPlus.gameActionInfoManager.getShufflesThisCombat() == 3) {
             addToBot(new GainEnergyAction(2));
         }
         descriptionHack = false;
@@ -46,7 +46,7 @@ public class SunlitMod extends AbstractAugmentPlus {
 
     @Override
     public Color getGlow(AbstractCard card) {
-        if (ChimeraCardsPlus.gameActionInfoManager.getDrawPileShufflesThisCombat() == 3) {
+        if (ChimeraCardsPlus.gameActionInfoManager.getShufflesThisCombat() == 3) {
             return Color.GOLD.cpy();
         }
         return null;
@@ -71,7 +71,7 @@ public class SunlitMod extends AbstractAugmentPlus {
     public String modifyDescription(String rawDescription, AbstractCard card) {
         String text = CARD_TEXT[0];
         if (descriptionHack) {
-            int count = ChimeraCardsPlus.gameActionInfoManager.getDrawPileShufflesThisCombat();
+            int count = ChimeraCardsPlus.gameActionInfoManager.getShufflesThisCombat();
             text += String.format(count == 1 ? CARD_TEXT[1] : CARD_TEXT[2], count);
         }
         return insertAfterText(rawDescription, text);

@@ -41,7 +41,7 @@ public class GameActionInfoManager implements
     private boolean appliedDoomThisTurn = false;
     private boolean exhaustedCardThisTurn = false;
     private boolean shuffledThisTurn = false;
-    private int drawPileShufflesThisCombat = 0;
+    private int shufflesThisCombat = 0;
     private int timesHPLostThisCombat = 0;
     private final Collection<AbstractGameAction> queuedPlayerTurnStartActions = new ArrayList<>(Constants.DEFAULT_LIST_SIZE);
 
@@ -71,7 +71,7 @@ public class GameActionInfoManager implements
         appliedDoomThisTurn = false;
         exhaustedCardThisTurn = false;
         shuffledThisTurn = false;
-        drawPileShufflesThisCombat = 0;
+        shufflesThisCombat = 0;
         timesHPLostThisCombat = 0;
         AbstractDungeon.player.addPower(new ChimeraCardsPlusHelperPower(AbstractDungeon.player));
         queuedPlayerTurnStartActions.clear();
@@ -124,7 +124,7 @@ public class GameActionInfoManager implements
 
     public void onShuffle() {
         shuffledThisTurn = true;
-        drawPileShufflesThisCombat += 1;
+        shufflesThisCombat += 1;
         for (CardGroup group : Arrays.asList(AbstractDungeon.player.masterDeck, AbstractDungeon.player.drawPile, AbstractDungeon.player.hand, AbstractDungeon.player.discardPile, AbstractDungeon.player.exhaustPile)) {
             for (AbstractCard card : group.group) {
                 for (AbstractCardModifier mod : CardModifierManager.modifiers(card)) {
@@ -156,8 +156,8 @@ public class GameActionInfoManager implements
         return shuffledThisTurn;
     }
 
-    public int getDrawPileShufflesThisCombat() {
-        return drawPileShufflesThisCombat;
+    public int getShufflesThisCombat() {
+        return shufflesThisCombat;
     }
 
     public int getTimesHPLostThisCombat() {

@@ -130,6 +130,6 @@ public class BlessedMod extends AbstractAugmentPlus {
 
     @Override
     public AugmentBonusLevel getModBonusLevel() {
-        return AugmentBonusLevel.BONUS;
+        return AugmentBonusLevel.HEALING;
     }
 }

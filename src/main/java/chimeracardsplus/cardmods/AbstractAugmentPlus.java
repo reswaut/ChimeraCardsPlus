@@ -12,13 +12,11 @@ import com.megacrit.cardcrawl.potions.AbstractPotion;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public abstract class AbstractAugmentPlus extends AbstractAugment {
-    public static List<AbstractAugment> filterModsByBonusLevel(List<AbstractAugment> augments, AugmentBonusLevel filterLevel) {
-        if (filterLevel == AugmentBonusLevel.BONUS) {
-            return augments;
-        }
+    public static List<AbstractAugment> filterNormalModifier(Collection<AbstractAugment> augments) {
         List<AbstractAugment> ret = new ArrayList<>(augments.size());
         for (AbstractAugment augment : augments) {
             if (!(augment instanceof AbstractAugmentPlus)) {
@@ -27,7 +25,7 @@ public abstract class AbstractAugmentPlus extends AbstractAugment {
             }
             AbstractAugmentPlus augmentPlus = (AbstractAugmentPlus) augment;
             AugmentBonusLevel level = augmentPlus.getModBonusLevel();
-            if (level == AugmentBonusLevel.NORMAL || level == AugmentBonusLevel.HEALING && filterLevel == AugmentBonusLevel.HEALING) {
+            if (level == AugmentBonusLevel.HEALING) {
                 ret.add(augment);
             }
         }
@@ -114,7 +112,6 @@ public abstract class AbstractAugmentPlus extends AbstractAugment {
 
     public enum AugmentBonusLevel {
         NORMAL,
-        HEALING,
-        BONUS
+        HEALING
     }
 }

@@ -127,6 +127,6 @@ public class DiscoveredMod extends AbstractAugmentPlus {
 
     @Override
     public AugmentBonusLevel getModBonusLevel() {
-        return AugmentBonusLevel.BONUS;
+        return AugmentBonusLevel.HEALING;
     }
 }
